@@ -115,43 +115,6 @@ curl -X POST "http://localhost:8000/ask" \
 
 ---
 
-## 🐍 Python Client Example
-
-```python
-import requests
-import json
-
-BASE_URL = "http://localhost:8000"
-
-# Step 1: Ingest a URL
-response = requests.post(
-    f"{BASE_URL}/ingest/url",
-    data={"url": "https://example.com"}
-)
-data = response.json()
-session_id = data["session_id"]
-print(f"Session ID: {session_id}")
-print(f"Created {data['chunks_created']} chunks")
-
-# Step 2: Ask questions
-questions = [
-    "What is the main topic?",
-    "Who is the author?",
-    "What are the key points?"
-]
-
-for question in questions:
-    response = requests.post(
-        f"{BASE_URL}/ask",
-        json={"session_id": session_id, "question": question}
-    )
-    result = response.json()
-    print(f"\nQ: {question}")
-    print(f"A: {result['answer']}")
-```
-
----
-
 ## 🔧 How It Works
 
 ### Pipeline Flow:
