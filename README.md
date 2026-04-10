@@ -1,10 +1,6 @@
 # WebMind - RAG Q&A Application
 ## Setup & Usage Guide
 
----
-
-## 🚀 Quick Start (5 minutes)
-
 ### 1️⃣ Get API Key
 - Go to: https://aistudio.google.com/app/apikey
 - Click "Create API Key"
@@ -19,9 +15,9 @@ cd webmind
 # Copy app.py and requirements.txt here
 
 # Create .env file
-cp .env.example .env
 
 # Edit .env and paste your API key
+GEMINI_API_KEY = 'YOUR_KEY'
 nano .env
 ```
 
@@ -211,52 +207,4 @@ EMBEDDING_MODEL = "sentence-transformers/all-MiniLM-L6-v2"
 
 ---
 
-## 🐛 Troubleshooting
 
-### Error: "GEMINI_API_KEY not set"
-→ Set environment variable: `export GEMINI_API_KEY=your-key`
-
-### Error: "Module not found"
-→ Install dependencies: `pip install -r requirements.txt`
-
-### Error: "Connection refused"
-→ Make sure app is running: `python app.py`
-
-### Slow embedding on first run
-→ Normal! First run downloads the embedding model (~400MB)
-→ Subsequent runs will be fast (cached locally)
-
-### ChromaDB collection already exists
-→ Clear with: `rm -rf chroma_store/`
-
----
-
-## 📊 Production Tips
-
-1. **Use PostgreSQL** instead of ChromaDB for production
-2. **Add authentication** to API endpoints
-3. **Rate limit** user requests
-4. **Cache embeddings** in Redis
-5. **Monitor** token usage with Gemini API
-6. **Use Gemini 1.5 Pro** for better accuracy (paid)
-7. **Store sessions** in database (not in-memory dict)
-8. **Add logging** for debugging
-
----
-
-## 📝 License
-Free to use. Requires Gemini API key (free tier available).
-
----
-
-## 💡 Example Use Cases
-
-- **Customer Support**: Ingest knowledge base, answer customer questions
-- **Document Analysis**: Upload research papers, extract insights
-- **Website Q&A**: Let users ask questions about your website
-- **PDF Reader**: Chat with your PDFs
-- **Product Documentation**: Help users find answers fast
-
----
-
-Enjoy! 🚀
